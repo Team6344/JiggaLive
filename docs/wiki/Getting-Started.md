@@ -1,0 +1,3 @@
+# Getting Started · 2027.1.0
+Extract the production ZIP; Python 3.10+ required. Stop any Lab process using port 8765. In the extracted folder run `bash background.sh start` on Omarchy with systemd user session, or `bash start.sh` in a foreground terminal. Open http://127.0.0.1:8765 and press F11. Production settings and service are separate from Lab. Replay works without internet or keys. For live event data choose Settings, select Event data, team and event key, import your existing private TBA TXT key; optional Nexus key is separate.
+[Full install and upgrade guide](https://github.com/Team6344/JiggaLive/blob/main/docs/INSTALL.md).

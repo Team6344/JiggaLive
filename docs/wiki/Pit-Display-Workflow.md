@@ -1,0 +1,3 @@
+# Pit Display Workflow · 2027.1.0
+Verify event and team, read next match and assigned station, watch rank and official queue. TBA owns schedule, lineups and scores; Nexus supplies current queue status if configured. Red mismatch means confirm with official queuers, not change team assignments. Standings rotate through the whole field, then center on your team for 45 seconds; adjustment available in Settings. Play the listed official webcast muted if available; video may lag. Replay is historical and rankings are unofficial win rate.
+[Operator guide](https://github.com/Team6344/JiggaLive/blob/main/docs/OPERATION.md).

@@ -1,0 +1,3 @@
+# Data and Troubleshooting · 2027.1.0
+If Offline, the last successful public snapshot stays visible but queue/video are not live. JL reconnects automatically. Confirm permitted internet, event/key, local service and the actual official call. Stored keys remain on the laptop; no private scouting records, runtime AI or required cloud service. Stop background via `bash background.sh stop`. Actual wired tethering, live API and webcast use must be tested before competition.
+[Data and connectivity](https://github.com/Team6344/JiggaLive/blob/main/docs/DATA-AND-CONNECTIVITY.md) · [Troubleshooting](https://github.com/Team6344/JiggaLive/blob/main/docs/TROUBLESHOOTING.md).
