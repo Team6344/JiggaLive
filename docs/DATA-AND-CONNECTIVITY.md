@@ -1,18 +1,68 @@
-# Public data, offline operation and privacy
+# Data, offline operation and privacy · JiggaLive 2027.1.0
 
-- **The Blue Alliance:** event details, published schedule, lineups, results and qualification ranks. Event data refreshes every 30 seconds with the local TBA read key. A prior event may have no upcoming matches.
-- **Nexus:** optional current queue calls, verified against TBA lineup and match identity where possible. Missing/stale Nexus reports no live queue; normal calls for other teams are not conflicts. TBA is retained if the sources disagree. Qualifying queue calls, replays or ambiguous schedules require confirmation with officials.
-- **Official webcast:** supported YouTube embeds and external provider links. Live video cannot be cached or played offline by JL; historic replay video is an optional provider link. Playback starts muted after user selection. Set quality in the external player; bandwidth depends on resolution.
-- JL caches its most recent successful active-event snapshot locally. A TBA fetch error or delayed update beyond 90 seconds marks cached data Offline and suppresses live queue claims. Sources update after internet returns. The timestamp is local fetch time, not official field time.
+[Operations manual](print/JiggaLive-2027.1.0-Operations-and-Training-Manual.pdf) · [Setup checklist](print/JiggaLive-2027.1.0-Setup-Checklist.pdf)
 
-![Offline replay simulation](screenshots/05-offline.png)
+## How live information flows
 
-## Private data
+Look at the source before making a decision
 
-No accounts, private Scout reports or personal student information are needed. The app sends keys only as read headers to fixed TBA/Nexus hosts in event mode, and blocks redirects of credentialed requests. Key file import is local; the browser does not receive stored key values, only whether each exists. The config file is private mode 0600 at `~/.local/share/jiggalive/config.json` (XDG override supported). The cache contains public match/ranking data, not keys. Browser video playback connects directly to its provider and may be subject to provider privacy terms. Do not publish or share local config/key files. No runtime AI, remote data upload or telemetry is built into JL.
+1. TBA is trusted for the displayed public match schedule, alliance station order, scores, qualification rank and published webcast listings. It is read-only.
+2. Nexus (when configured and current) supplies queue calls. JL checks event identity, match label and lineup/order; it retains TBA schedule data when the sources disagree.
+3. The local server stores the last successful TBA snapshot for its active event and team. The browser displays it; no student records, uploads or AI processing are part of JL.
+4. Use official volunteers as the final authority. JL cannot score, move a robot, approve inspection or order queuing.
 
-## Competition networking
+![How live information flows — historical/simulated release UI or labeled diagram](screenshots/19-source-diagram.png)
 
-The intended pit display uses the laptop's permitted internet connection if available, not a team-created hotspot or field network. Wired iPhone tethering on Linux may work with the compatible kernel/userspace drivers and mobile plan; verify on the intended laptop and check the current season rules and event FTA before use. Do not use reserved field or webcast networks, create unauthorized Wi-Fi or interfere with other teams. A phone moving out of the pit may break tethering: JL remains available with cached data, but video/queue updates may stop.
+> No live Bluetooth relationship with JG/JS. Each app has its own job; JL only needs permitted internet for public live updates and video.
 
-Official references: [TBA](https://www.thebluealliance.com/apidocs), [Nexus](https://frc.nexus/api/v1/docs), [FIRST historical results](https://frc-events.firstinspires.org/2026/MIBEL/qualifications). Verify this season's game rules at kickoff.
+## Handle a queue disagreement
+
+Student • stop guessing; ask an official queuer
+
+1. In Event data mode, a red warning such as lineup differs, replay, TBA shows result or schedule not verified means the sources do not line up.
+2. Do not change your alliance or station based on Nexus. Read the original TBA Next match card and check with the official queuer immediately.
+3. If queue is unavailable, not current, or unconfigured, treat it as no verified live queue. Another team's normal queue call is not itself a conflict.
+4. Practice: from Replay click Simulate conflict. Verify red SIMULATION: lineup differs appears while Next match stays the same. Click Clear conflict to restore normal replay.
+
+![Handle a queue disagreement — historical/simulated release UI or labeled diagram](screenshots/09-simulated-conflict.png)
+
+> The red example is simulated. The app does not modify either service, and official instructions always override the local display.
+
+## When the laptop loses internet
+
+Student • Offline is a clear warning
+
+1. JL keeps the last matching successful event/team snapshot; on a fetch error or data more than 90 seconds old it marks that snapshot Offline.
+2. Check the header and Last fetch time (local fetch, not official field time), CACHED tag and queue message. Queue not live means follow officials only.
+3. JL stops embedded video when offline and hides video actions. An external video tab is separate; close it yourself. Unplayed match counts can be stale.
+4. Check that the permitted internet link is still connected. Wait for the next fetch; JL retries automatically. Once Connected, check the date/time and official lineup before trusting information again.
+5. Practice: click Simulate offline in Replay, observe Offline and disabled advance controls; click Reconnect replay to resume.
+
+![When the laptop loses internet — historical/simulated release UI or labeled diagram](screenshots/10-simulated-offline.png)
+
+> If no snapshot ever succeeded for this event/team, there is no cached schedule to show. An offline dashboard is not a substitute for the official queue.
+
+## Approved connection and iPhone tethering
+
+Coach • before any competition networking
+
+1. Review current season's FIRST wireless rules at kickoff and confirm the intended connection with the FTA/event staff. Never create a team Wi-Fi hotspot at competition or join reserved field/webcast networks.
+2. Use an explicitly permitted wired internet path if available. Wired iPhone tethering on Linux may work with compatible kernel/user-space support, carrier plan and data allowance; the target laptop must prove it.
+3. Pre-event at home, test a known data-capable cable from iPhone to Linux laptop. Follow the phone's trust/tethering prompts and carrier settings only in that test environment; confirm the laptop sees a working wired network.
+4. At competition use only the method and settings approved by event staff. Ensure no team-generated wireless network is operating. If the phone cannot provide USB-only connectivity without an unwanted hotspot, do not use it there.
+5. Unplug/reconnect during a supervised pre-event test. Confirm JL goes Offline, keeps its cached schedule, resumes after reconnection, and measure actual cellular/video data usage.
+
+> 2027 rules were not yet available at documentation drafting. USB tethering, live video, and physical systemd startup are not confirmed; no internet workaround is required for Replay.
+
+## Privacy, shutdown and handoff
+
+Student operator and coach
+
+1. JL uses only public event data; no student logins, private scouting notes or individual profiles are part of the display.
+2. Coach: keys are stored locally in config.json (mode 0600) under ~/.local/share/jiggalive/ or $XDG_DATA_HOME/jiggalive/. Never publish or share that folder; public cache is separate.
+3. At end of shift, confirm official queue handoff, stop embedded video, close external video tab, close full-screen browser if not leaving display for another operator.
+4. If ending the day: stop JL with bash background.sh stop in the production folder, or Ctrl+C in foreground terminal. Close laptop only after saving any unrelated work.
+5. After reboot start manually. This release does not automatically start JL at login.
+
+> Internet requests only use required read-key headers to fixed TBA/Nexus hosts; browser webcast playback connects to the provider separately. No runtime AI or remote data upload.
+
