@@ -1,9 +1,11 @@
-# Release notes · JiggaLive 2027.1.0
+# JiggaLive 2027.1.0
 
-Calendar version: year.release.patch. Promotes the existing working Lab Beta 2 into the first production release, retaining the compact display, automatic standings rotation, TBA/Nexus discrepancy safeguards, offline cache, TXT key import and historical replay. Production branding, state directory, version endpoint and systemd service are distinct from the Lab. No changes to event-data or queue interpretation in this promotion.
+Production release. Local read-only public pit display, separate production identity and settings, local historical replay, optional event data from The Blue Alliance and Nexus, rotating standings, webcast link and cache/recovery behavior.
 
-The normal production start is `bash start.sh` or `bash background.sh start` on a systemd user session. Stop an older Lab process using the same port. Production starts with fresh settings; use your existing private TXT key file as needed. No secrets or student data are shipped.
+## Documentation refresh (release unchanged)
 
-Documentation: current README, workflow, install, connectivity, recovery, test guide, screenshots, Wiki and printable quick-start. GPL-3.0-only; original source included.
+Expanded student-first instructions, a 23-page indexed illustrated manual, 17-page setup/recovery guide, one-page pit quick reference and acceptance checklist, 18 new actual screen captures (landscape and portrait reference), a source diagram, and rotation visual. README, repository guides and Wiki are aligned.
 
-Physical internet, webcast and wired tethering acceptance still pending. Verify current event rules and physical deployment before use.
+No executable/application files or release version changed. Keep the existing tagged production ZIP intact. Local regression: 12 unit/model/HTTP tests, shell syntax and actual-release browser checks passed. Authentication against live TBA/Nexus, real webcast playback, permitted USB tethering, Omarchy user-systemd behavior and first-time student acceptance remain physical tests.
+
+[Manual](print/JiggaLive-2027.1.0-Operations-and-Training-Manual.pdf) · [Checklist](print/JiggaLive-2027.1.0-Setup-Checklist.pdf) · [Testing](TESTING.md)
