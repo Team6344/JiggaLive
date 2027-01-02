@@ -1,3 +1,12 @@
-# Pit Display Workflow · 2027.1.0
-Verify event and team, read next match and assigned station, watch rank and official queue. TBA owns schedule, lineups and scores; Nexus supplies current queue status if configured. Red mismatch means confirm with official queuers, not change team assignments. Standings rotate through the whole field, then center on your team for 45 seconds; adjustment available in Settings. Play the listed official webcast muted if available; video may lag. Replay is historical and rankings are unofficial win rate.
-[Operator guide](https://github.com/Team6344/JiggaLive/blob/main/docs/OPERATION.md).
+# Pit display workflow
+
+![Actual historical replay](https://raw.githubusercontent.com/Team6344/JiggaLive/main/docs/screenshots/01-replay-landscape.png)
+
+- Read Next match, red/blue station and partners; count of unplayed matches before ours is not a queue call.
+- Rank, W–L–T and official TBA-provided RP average are displayed where available. Replay rankings are unofficial.
+- Standings rotate first → last → our highlighted team. Settings allows timing; defaults 20 seconds full list, 2 seconds top/bottom, 45 seconds team.
+- For supported webcast press Play muted. Open webcast accesses external provider; Stop video unloads embed. Video may lag.
+- Red queue discrepancy: retain TBA lineup and confirm with official queuer. Offline: don't treat cached data as live.
+- Practice: default replay starts 6/20; Next twice shows QUAL 16 and 2–0–0. Simulate conflict/clear; simulate offline/reconnect. No real internet required for replay statistics.
+
+[Student operator walkthrough](https://github.com/Team6344/JiggaLive/blob/main/docs/OPERATION.md) · [Pit quick reference](https://github.com/Team6344/JiggaLive/blob/main/docs/print/JiggaLive-2027.1.0-Pit-Quick-Reference.pdf).
